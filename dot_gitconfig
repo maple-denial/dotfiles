@@ -1,7 +1,8 @@
 [safe]
 	directory = *
 [user]
-	email = maple_denial
+	name = maple-denial
+	email = rusty_maple@foxmail.com
 [credential "https://github.com"]
 	helper = 
 	helper = !/home/linuxbrew/.linuxbrew/bin/gh auth git-credential
