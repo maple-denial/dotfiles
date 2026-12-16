@@ -8,8 +8,9 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: deepseek-account
-    model: deepseek-flash
+    provider: dsh-opencode-go
+    model: deepseek-v4.1-flash
+    reasoningEffort: max
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:
@@ -29,3 +30,16 @@
     sidebarEntry: true
     showSidebarQuota: false
     usagePillStyle: badge
+    appearanceTheme: native
+- id: decision
+  disabled: false
+  name: '@eduwork/dsh-decision'
+  config:
+    enabled: true
+    baseURL: 'https://opencode.ai/inference/go/systemone/v1'
+    model: jev-1.14
+    authMode: api-key
+    credentialRef: OPENCODE_API_KEY
+    imageInput: none
+    maxQuestions: 32
+    requestTimeoutMs: 60000
