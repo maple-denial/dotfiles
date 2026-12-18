@@ -1,0 +1,57 @@
+
+
+
+#for bluefin-cli
+tap "tuna-os/tap", trusted: true
+#for Universal Blue experimental packages
+tap "ublue-os/experimental-tap", trusted: true
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Yet another cross-platform graphical process/system monitor
+brew "bottom"
+
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+
+brew "carapace"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Container Signing
+brew "cosign"
+
+# Modern, maintained replacement for ls
+brew "eza"
+# Like neofetch, but much faster because written mostly in C
+brew "fastfetch"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# Modern Linker
+brew "mold"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Modern shell for the GitHub era
+brew "nushell"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Cross-shell prompt for astronauts
+brew "starship"
+# Ultra fast grep with query UI, fuzzy search, archive search, and more
+brew "ugrep"
+# Cross-platform Rust rewrite of the GNU coreutils
+brew "uutils-coreutils"
+# Cross-platform Rust rewrite of the GNU diffutils
+brew "uutils-diffutils"
+# Cross-platform Rust rewrite of the GNU findutils
+brew "uutils-findutils"
+# Internet file retriever
+brew "wget"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# Make your terminal experience awesome — shell config, tool bundles, and theming for any OS
+brew "tuna-os/tap/bluefin-cli"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
+cask "font-maple-mono-nf-cn"
+
