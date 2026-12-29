@@ -2,20 +2,18 @@
   "name": "dsh-profile-web",
   "private": true,
   "dependencies": {
-    "@eduwork/dsh-decision": "0.1.2",
-    "@michengai/dsh-im-connect": "1.0.58",
-    "@michengai/dsh-skills-manager": "1.5.7",
-    "@xmanrui/dsh-im": "5.10.0",
+    "@eduwork/dsh-decision": "0.1.4",
+    "@max-null/dsh-chinese-thinking": "0.3.2",
+    "@michengai/dsh-im-connect": "1.0.69",
+    "@michengai/dsh-skills-manager": "1.5.26",
+    "@xmanrui/dsh-im": "5.15.0",
     "@zrxparley/dsh-jev-harness": "2.0.0",
     "billion-context": "0.1.219",
     "deepseek-harness-zh-cn": "^0.1.5",
-    "dsh-cost-meter": "1.9.100",
-    "dsh-music-panel": "0.50.0",
-    "dsh-opencode-go": "0.5.3",
-    "dsh-pet": "0.4.9",
+    "dsh-cost-meter": "1.9.128",
+    "dsh-opencode-go": "0.7.9",
     "dsh-whale-loli": "0.9.18",
-    "dsh-whale-widget": "0.4.2",
-    "dshmarket": "1.85.2"
+    "dshmarket": "1.88.11"
   },
   "dsh": {
     "profile": {
@@ -25,12 +23,13 @@
         "dshmarket",
         "@michengai/dsh-im-connect",
         "@xmanrui/dsh-im",
-        "dsh-whale-loli",
         "billion-context",
         "@michengai/dsh-skills-manager",
-        "dsh-pet",
         "dsh-cost-meter",
-        "dsh-opencode-go"
+        "deepseek-harness-zh-cn",
+        "@eduwork/dsh-decision",
+        "dsh-opencode-go",
+        "@max-null/dsh-chinese-thinking"
       ]
     }
   }

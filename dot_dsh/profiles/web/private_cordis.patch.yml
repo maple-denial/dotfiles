@@ -19,18 +19,24 @@
 - id: llm-pi-ai
   name: "@deepseek-ai/dsh-llm-pi-ai"
   config:
-    providers:
-      xiaomi-token-plan-cn:
-        apiKeyEnv: XIAOMI_TOKEN_PLAN_CN_API_KEY
+    providers: {}
 - id: opencode-go
   name: dsh-opencode-go
   config:
     enabled: true
-    freeEnabled: true
     sidebarEntry: true
     showSidebarQuota: false
     usagePillStyle: badge
     appearanceTheme: native
+    apiKeyEnv: OPENCODE_API_KEY
+    accounts:
+      - id: legacy:OPENCODE_API_KEY
+        name: OpenCode Go
+        apiKeyEnv: OPENCODE_API_KEY
+      - id: 032349f1ff989dbe1fa79204f5c399fd
+        name: 子代理
+        enabled: true
+        apiKeyEnv: DSH_OPENCODE_GO_ACCOUNT_032349F1FF989DBE1FA79204F5C399FD
 - id: decision
   disabled: false
   name: '@eduwork/dsh-decision'
@@ -43,3 +49,9 @@
     imageInput: none
     maxQuestions: 32
     requestTimeoutMs: 60000
+- id: deepseek-harness-zh-cn
+  disabled: false
+- id: ui-sidebar-documentpreview
+  name: "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
+  config:
+    newFilePreview: true
