@@ -28,3 +28,14 @@
 .dsh/profiles/*/.plugin-manager/
 .dsh/.dshw-*
 .dsh/settings.yaml.imported
+
+# Emacs：只同步配置源文件；以下安装物、运行时数据和本地脚本不同步
+.emacs.d/auto-save-list/
+.emacs.d/egfx-browser/
+.emacs.d/eln-cache/
+.emacs.d/elpa/
+.emacs.d/url/
+.emacs.d/install.sh
+.emacs.d/lisp/egfx-browser-config.el
+.emacs.d/projects.eld
+.emacs.d/recentf.eld
