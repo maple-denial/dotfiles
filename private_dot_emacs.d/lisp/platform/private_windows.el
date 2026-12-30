@@ -1,5 +1,9 @@
 ;;; windows.el --- Windows 平台配置 -*- lexical-binding: t; -*-
 
+;; 仅适用于自带工具链的 Windows 便携构建（如 emacs-k）
+(add-to-list 'exec-path invocation-directory)
+(setenv "PATH" (concat invocation-directory path-separator (getenv "PATH")))
+
 ;;; Commentary:
 ;; Windows 原生 Emacs 专用配置，由 init.el 按 system-type 加载。
 ;; 共享配置放在 init.el，WSL/Linux 专用配置放在 linux.el。
