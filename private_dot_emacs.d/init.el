@@ -173,6 +173,12 @@
 (recentf-mode 1)
 (setq recentf-max-saved-items 100)
 
+;; 启用 Emacs server，让 emacsclient 可以复用当前实例
+(unless noninteractive
+  (require 'server)
+  (unless (server-running-p)
+    (server-start)))
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
