@@ -6,6 +6,11 @@
 ;; - lisp/language/：各语言模式与 Eglot 配置（rust.el、yaml.el、python.el）；
 ;; - lisp/package-init.el：ELPA 软件源。
 
+;; Emacs 31 会对缺少 lexical-binding cookie 的 elisp 文件发出警告；
+;; Fedora 的 mozc 包中 site-start.d/mozc-init.el 尚未修复，这里精确抑制该启动警告。
+(add-to-list 'warning-suppress-log-types
+             '(files missing-lexbind-cookie "/usr/share/emacs/site-lisp/site-start.d/mozc-init.el"))
+
 ;; 统一编码偏好：优先 UTF-8，默认使用 Unix 行尾。
 (prefer-coding-system 'utf-8)
 (set-default-coding-systems 'utf-8-unix)
