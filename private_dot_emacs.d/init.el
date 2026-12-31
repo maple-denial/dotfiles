@@ -15,6 +15,10 @@
 (prefer-coding-system 'utf-8)
 (set-default-coding-systems 'utf-8-unix)
 
+;; 允许在活动 minibuffer 中再次调用 minibuffer（如 EGAF / egfx-browser
+;; 的输入提示内执行 M-x），避免 “minibuffer 不能在 minibuffer 中使用”。
+;;(setq enable-recursive-minibuffers t)
+
 ;; 关闭提示音
 (setq ring-bell-function #'ignore)
 
@@ -58,9 +62,9 @@
      default))
  '(package-selected-packages
    '(catppuccin-theme consult corfu egaf-mesh egaf-monitor egaf-ncm
-		      egfx-browser egfx-mesh etaf-ncm magit marginalia
-		      orderless org rainbow-delimiters rust-mode vertico
-		      vertico-posframe yaml-mode)))
+		      egfx-browser egfx-mesh magit marginalia
+		      orderless org rainbow-delimiters rust-mode
+		      vertico vertico-posframe yaml-mode)))
 
 ;; 输入时在 buffer 里显示补全预览
 (add-hook 'emacs-lisp-mode-hook #'completion-preview-mode)
@@ -97,7 +101,8 @@
 (use-package catppuccin-theme
   :ensure t
   :config
-  (setq catppuccin-flavor 'mocha)
+  ;(setq catppuccin-flavor 'mocha)
+  (setq catppuccin-flavor 'latte)
   (load-theme 'catppuccin t))
 
 ;; 配置补全增强相关
@@ -130,7 +135,7 @@
   :ensure t
   :after vertico
   :config
-  (vertico-posframe-mode 1))
+  (vertico-posframe-mode  -1))
 ;; 2. Orderless：按空格拆词、无视顺序的模糊匹配
 (use-package orderless
   :ensure t
