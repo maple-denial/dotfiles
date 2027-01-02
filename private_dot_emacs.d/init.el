@@ -38,7 +38,7 @@
 ;; 启用时保留对应的 (require ...) 行；关闭时在行首加一个分号。
 ;; 默认关闭的写法示例（取消行首分号即可启用）：
 ;; (require 'language/rust)
-;; (require 'language/yaml)
+(require 'language/yaml)
 ;; (require 'language/python)
 
 
@@ -82,7 +82,7 @@
 ;; Maple Mono NF CN 等宽字体
 (set-face-attribute 'default nil
                     :family "Maple Mono NF CN"
-                    :height 120)
+                    :height 140)
 
 ;; 代码块等使用 fixed-pitch face 的地方
 (set-face-attribute 'fixed-pitch nil
@@ -154,10 +154,22 @@
   (marginalia-mode 1))
 
 ;; 4. Consult：带预览的搜索、buffer 切换等命令
+;; C-s 精确搜索：仅在本次搜索期间把 completion-styles 临时设为 substring。
+;; 注意不能只用 completion-category-overrides：类别样式会前置，仍会回退到全局
+;; orderless，从而继续模糊匹配。
+(defun my-consult-line-exact ()
+  "用 consult-line 做精确搜索（连续字面匹配，不使用 orderless 模糊匹配）。"
+  (interactive)
+  (let ((old (default-value 'completion-styles)))
+    (setq-default completion-styles '(substring))
+    (unwind-protect
+        (call-interactively #'consult-line)
+      (setq-default completion-styles old))))
+
 (use-package consult
   :ensure t
   :bind (("C-x b"   . consult-buffer)
-         ("C-s"     . consult-line)
+         ("C-s"     . my-consult-line-exact)
          ("M-g g"   . consult-goto-line)
          ("M-y"     . consult-yank-pop)))
 
